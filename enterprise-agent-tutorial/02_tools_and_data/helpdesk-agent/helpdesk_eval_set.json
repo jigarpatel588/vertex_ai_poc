@@ -1,0 +1,51 @@
+{
+  "eval_set_id": "helpdesk_eval_set_001",
+  "name": "Helpdesk Agent Functional Execution Evals",
+  "eval_cases": [
+    {
+      "eval_id": "test_get_device_status",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": { 
+            "parts": [{"text": "What is the issue with LAPTOP-002?"}], 
+            "role": "user" 
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_device_status",
+                "args": { "device_id": "LAPTOP-002" }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": { "app_name": "app", "user_id": "test_user", "state": {} }
+    },
+    {
+      "eval_id": "test_create_ticket",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": { 
+            "parts": [{"text": "My laptop screen is shattered. Can you create a ticket for me? My name is Alice."}], 
+            "role": "user" 
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "create_it_ticket",
+                "args": { 
+                  "user": "Alice", 
+                  "issue": "My laptop screen is shattered." 
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": { "app_name": "app", "user_id": "test_user", "state": {} }
+    }
+  ]
+}
